@@ -1,0 +1,66 @@
+id: "0062"
+type: task
+title: Lead Next work with a start-now verdict and reconcile spec clashes first
+status: ready
+value: 4
+cost: 3
+risk: 2
+parent: "0052"
+children: []
+depends_on: ["0061"]
+spikes: []
+spec: skills/next/.spec/README.md
+claims: ["B-001", "B-034", "B-035", "B-036"]
+created: "2026-12-05"
+updated: "2026-12-05"
+closed: null
+summary: |
+  As a maintainer asking what is next I want a definitive call on which
+  lanes can start now, so that every startable lane opens instead of waiting
+  behind a Feature comparison, a finish-time blocker or a shared spec file.
+
+  Three amendments to 0001-F5, stated as the need; the § 3 wording is the
+  claim owner's to write:
+
+  1. Start-now verdict. The report opens with the definitive list of open
+     lanes - head item, Feature, stage and finish blocker - and the Feature
+     comparison follows as supporting detail. Amends the B-001 ordering.
+  2. Blocked to start versus blocked to finish. Blocked to start: the head's
+     own stage gate fails; it is not offered and the failing gate is named.
+     Blocked to finish: the head can start now but cannot reach delivered
+     until named work lands; it is offered with that finish blocker and its
+     owner named. A finish blocker never withholds a start.
+  3. Spec clash, reconcile first. Two candidate heads that edit the same
+     specification file (a .spec/README.md, a *.feature file or a decision
+     record) default to one spec-prep head that makes both lanes' spec edits
+     in one change; both lanes open once it is delivered. Defer one lane
+     instead only when that prep needs an unresolved decision or open
+     question, or when one lane's spec change depends on the other's outcome.
+     Touches decisions 0011 and 0021 and claims B-034 to B-036.
+
+  Depends on 0061: its open pull request rewrites the same lane rules,
+  supersedes decision 0021 with 0022, withdraws B-046 and adds B-047 to
+  B-052 (a shared file counts as overlap). This amendment must be cut
+  against that result, not against the current text.
+
+  Downstream evidence: the Dandy repository (rlittlesii/dandy, commit
+  799ebfc) applies these three rules locally in
+  skills/dandy-conventions/SKILL.md § "Next work" while this item is open.
+acceptance_criteria:
+  - "B-001 — open lanes lead; Feature comparison follows."
+  - "B-034 — offered heads carry stage and finish blocker."
+  - "B-035, B-036 — a shared spec file yields a spec-prep head, not only a deferral."
+  - "§ 3 states blocked to start and blocked to finish as separate outcomes; a finish blocker never withholds a start."
+  - "§ 3 states the spec-prep default and its two deferral exceptions; decisions 0011 and 0021 (or its successor 0022) carry the amendment."
+  - "next § Use lanes to support the choice and § Stage gates restate no superseded ordering or deferral-only wording outside history."
+  - "§ 9 carries a row naming a test for each id above and for each claim the amendment adds."
+  - "Pass an independent diff review, strict specifications and the projection check."
+decisions:
+  - "2026-12-05, filed by a Claude Code side session for the maintainer, on branch rlittlesii/next-throughput-item-0e7f74 in checkout .claude/worktrees/specht-47f8d1. Filing only: no ownership claim; status stays ready for a later delivery owner."
+  - "2026-12-05, reservation: branch is current with origin/main 56421a4 (.issue/.sequence 0060); open PR #17 (branch rlittlesii/next-parallel-lanes-c9ee4e) reserves 0061, so this item takes 0062. .specht/manifest.json opts no item id type in under mint, so neither the pinned specht.tool 0.1.90 nor the global 0.7.1 preview can mint it; the id follows the .issue/.sequence procedure in .spec/templates/item.yml."
+  - "2026-12-05, placement: a task under the 0052 coordination record beside skills/next/.spec, following 0061, because it amends 0001-F5 claims; the spec delta is not written yet."
+  - "2026-12-05, provisional estimates: value 4 for lane throughput; cost 3 for a § 3 delta, two decision amendments, guidance and tests; risk 2 because the result of 0061 can move the wording."
+out_of_scope:
+  - "Editing skills/next/SKILL.md, its specification or decisions in this filing; that is the delivery of this item."
+  - "Dandy's local companion rules and any consuming repository's pinned copy."
+  - "The no-overlap check itself, owned by 0061."
