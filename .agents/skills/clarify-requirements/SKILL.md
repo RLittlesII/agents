@@ -15,8 +15,8 @@ lands there. Read all three.
 
 The specification, the scenarios, the sibling Features' scope sections, the
 decision records, the lessons, the code, and the tests. Most questions are already
-answered there, and a question the project knows it has not decided is recorded as
-an open question rather than re-asked.
+answered there. A question the person chose to defer sits in § 11; do not
+re-ask it unless the work now depends on it.
 
 ## Decide or ask
 
@@ -24,17 +24,17 @@ For project technology choices, use
 [`technology-decisions`](../technology-decisions/SKILL.md) for evaluation and
 human authorization; this skill governs the questions and requirement answers.
 
-- **Reversible, with no behavioural change?** Decide it, and document the
-  assumption locally. Folder names, class structure, the order of two independent
+- **Reversible, with no behavioural change?** Decide it, and state the
+  assumption in the commit or pull request. Folder names, class structure, the order of two independent
   operations — those are yours.
 - **Ask one concise question** when the answer cannot be found and the choice
   materially changes user-visible behaviour, the data shape, a public surface,
   credential handling, a provider's terms, or a guarantee the design makes.
   Include: the evidence you already have, two concrete readings, what each costs,
   and the smallest decision that unblocks you.
-- **Ask what rule the answer follows**, not only which option wins. An undocumented
-  ruling cannot be checked later, and a standing convention will eventually
-  contradict it once code is built on both.
+- **Ask what rule the answer follows**, not only which option wins. A ruling
+  without its rule cannot be checked later, and a standing convention will
+  eventually contradict it once code is built on both.
 - **Never resolve material ambiguity by assumption** — not under a spike framing,
   not under a prototype framing, not because the session is nearly over.
 
@@ -53,10 +53,12 @@ already answers what it covers; within its scope, do not ask again.
 
 ## Present one decision at a time
 
-Whoever is blocked records the open question; the current lead surfaces the
-human decision using this format, including questions returned by contributors.
-Keep the remaining questions in the working record or § 11, not in a bulleted
-or numbered questionnaire to the human.
+A question is asked, not filed.
+The current lead puts it to the person at once — in the session when they are
+present, on the work item when they are not — including questions returned by
+contributors. Queue the remaining questions in the session, not in § 11 and not
+in a bulleted or numbered questionnaire. § 11 holds only what the person chose to
+defer.
 
 Ask one actionable question, then wait for its answer before presenting the
 next. Resolve prerequisites first; use each answer to revise or remove the
@@ -78,9 +80,10 @@ follow-up; silence is not a choice.
 
 ## When nobody can answer
 
-A halt is a return, not a wait. Hand back the current contextualized question
-with the work finished so far and where the remaining questions are recorded.
-Never pick a default, and never produce output that assumes the answer.
+A halt is a return, not a wait. Post the current contextualized question on
+the work item with the work finished so far and the questions still queued, and
+move to other ready work. Never pick a default, and never produce output that
+assumes the answer.
 
 ## An exploratory comment is not a decision
 
@@ -88,7 +91,7 @@ Never pick a default, and never produce output that assumes the answer.
 these are substantive enough to change direction and carry none of the structure
 of a decision: no explicit choice and no rejected alternative. **Escalate
 before allocating work against one.** "This sounds like it could be a direction
-change — is it exploratory, or a decision to record?" is a cheap question that
+change — is it exploratory, or a decision?" is a cheap question that
 prevents a day of wasted design.
 
 A choice that moves a load-bearing boundary is asked, always, whatever the
@@ -102,8 +105,8 @@ it — and "we deferred that" reads as caution rather than as a claim needing
 evidence, so nobody checks it.
 
 **Before recording that something is undesigned, open the specification and read
-the section.** When a design genuinely is superseded, the honest move is an open
-question **on the specification that owns it** — never a contradicting note in a
+the section.** When a design genuinely is superseded, ask the person, and land the
+answer **on the specification that owns it** — never a contradicting note in a
 third document that points at neither.
 
 The incident behind both halves: a "what if we…" about a load-bearing boundary
@@ -112,17 +115,17 @@ followed was then read as withdrawing more than it named.
 
 ## Write the answer back
 
-In the same change, so the next session starts from the answer:
+In the slice that depends on it, so the next session starts from the answer:
 
 - The answer becomes a claim, a scenario, a specification edit, or an
   out-of-scope row. **The specification is where it lands first.**
-- A decision record captures what was chosen **and what was rejected, with its
-  cost** — the second half is what stops the rejected option being rediscovered as
-  a gap.
+- A product or scope call the person made also gets a decision record: what
+  was chosen, and what was rejected when the person named it. The specification
+  edit is the record of everything else.
 - A design change updates the section it affects and the item's acceptance
   criteria.
 
-An answer that exists only in conversation was never recorded.
+An answer that exists only in conversation was never written back.
 
 ## Never add
 
@@ -130,7 +133,7 @@ An answer that exists only in conversation was never recorded.
 - An irreversible action taken on an assumption.
 - A question asked that a standing instruction already answers.
 - A question asked that the specification already answers.
-- A decision recorded without its rejected alternative.
+- A question filed in a document instead of asked.
 - An exploratory comment treated as ratified.
 - A note in a third document contradicting a specification it does not cite.
 - A ruling that names the winning option but not the rule it follows.

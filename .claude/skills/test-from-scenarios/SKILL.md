@@ -18,11 +18,12 @@ Characterization for a behavior-preserving refactor follows
 
 Every behavior-change assertion needs an existing claim. Approved constraints,
 technical design and signal declarations may supply supporting details when they
-trace to that claim. Cite the claim, the detail's source and its recorded approval
-in the test evidence. Apply
+trace to that claim. Cite the claim and the detail's source in the test
+evidence. Apply
 [`spec-and-traceability`](../spec-and-traceability/SKILL.md) § "Approval applicability"
-to those details at their current revision. A draft, a readiness verdict or a
-conversation alone does not authorize an assertion.
+to those details at their current revision. A draft or a readiness verdict alone
+does not authorize an assertion; the person's answer does once it is written into
+the claim or scenario on the slice's branch.
 
 Supporting details cannot introduce new user-visible behavior or contradict the
 agreement. Missing behavior returns to the agreement owner for a claim amendment;
@@ -35,8 +36,9 @@ runs and can fail.
 ## Write from the scenario, not the conversation
 
 The conversation that produced the claim is gone by the next session. Whatever it
-established that matters is recorded in the agreement, approved supporting
-details or an open question. An open question records a gap, not an authorization.
+established that matters is written into the agreement or its supporting
+details on the slice's branch. A question still unanswered is a gap, not an
+authorization: ask the person before writing the test.
 
 ## Assert behaviour, not structure
 

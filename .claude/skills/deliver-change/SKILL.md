@@ -31,8 +31,11 @@ lands there. Read all three.
 
 ## The shape of it
 
-1. **A Feature starts at its specification.** Items are cut from its claims after
-   agreement, not before. A bug, spike or chore starts at the item instead.
+1. **A Feature starts at its specification, delivered a slice at a time.** A
+   slice's item is cut when its claims are drafted, and its specification rows,
+   scenarios, design, tests and code share that item, one branch and one pull
+   request.
+   A bug, spike or chore starts at the item instead.
 2. **Take exactly one item for tracked delivery.** Initial agreement authoring
    follows [`spec-and-traceability`](../spec-and-traceability/SKILL.md)
    § "Where a specification starts"; this item-taking guard does not apply
@@ -129,9 +132,10 @@ this path and follows the normal agreement, design and failing-test gates.
 
 ## When a bug fix reveals a gap
 
-The fix ships with a lesson in the same pull request: symptom, root cause, the
-specification delta, and the claim that now proves it. A fix that reveals nothing
-writes no lesson. A **process** lesson also updates the skill that would have
+When the fix changes a claim or a skill, it ships with a lesson in the same
+pull request: symptom, root cause, the specification delta, and the claim that
+now proves it. A fix whose regression test and commit body already explain the
+gap writes no lesson. A **process** lesson also updates the skill that would have
 prevented it — the skill holds the rule, the lesson keeps the incident.
 A **product** lesson changes the claim and scenario, not a skill.
 
@@ -170,7 +174,10 @@ superseded by a lesson about a real one.
 - A claim, a status, or a rule duplicated into the item from the specification.
 - A scenario edit deferred to a follow-up pull request.
 - A skipped phase because the change "is small". Small changes skip roles, not
-  the ordering.
+  the ordering, and the ordering is commit order on the slice's branch, not a
+  sequence of merges.
+- An agreement or a design merged ahead of its slice's tests and code, unless
+  the pull request states why it carries no behaviour.
 - A green build read as proof of coverage.
 - A review thread resolved without a pushed commit, or with prose beyond the
   commit that addressed it.

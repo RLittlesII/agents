@@ -7,7 +7,8 @@ argument-hint: "<claim ids, a Feature, or a change>"
 ---
 
 The test owner writes failing step definitions and failing tests for each
-claim's scenario in scope and records them in the traceability matrix. The
+claim's scenario in scope, on the slice's branch, and records them in the
+traceability matrix. The
 verification pass then runs the suites and explores beyond them, and reports the exact
 failing line of anything that fails.
 Enter through this phase and continue under the delivery rule.

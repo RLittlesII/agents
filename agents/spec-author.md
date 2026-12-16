@@ -15,17 +15,20 @@ item to exist.
 
 ## Owns
 
-- Discovery notes and the confirmed need, in the companion's working record.
+- The confirmed need, as the first commits of the slice's branch; discovery
+  notes in the companion's working record only until that branch exists.
 
 - The specification sections [`sdd-conventions`](../skills/sdd-conventions/SKILL.md) § "Section ownership" assigns to `spec-author`.
 - The companion `.feature` file, including `@boundary`-tagged scenarios.
-- Decision records under the Feature's `decisions/`.
+- Decision records under the Feature's `decisions/`, for product or scope calls
+  the person made, landing in the slice that depends on them.
 - The lessons index in § 10, and the lessons no other role writes — a security
-  finding once fixed, and a process lesson. A lesson is written by whoever paid
+  finding once fixed, and a process lesson — each only when it changes a claim
+  or a skill. A lesson is written by whoever paid
   for it; a bug lesson by whoever fixed the bug.
 - The glossary the companion locates: the words scenarios use for domain things.
-- § 12, recording returned independent verdicts with their review unit, scope
-  and subject revision under
+- § 12, linking the person's review of the pull request that approved each
+  scope and subject revision under
   [`spec-and-traceability`](../skills/spec-and-traceability/SKILL.md#approval-applicability).
   Set `spec_status` from current applicable coverage; `approved` requires 🟢 for
   every required current scope, not every historical row. A changed scope awaiting
@@ -100,9 +103,10 @@ authoring follows confirmation.
    invites over-delivery.
 5. **Business context.** § 1 names the failure state being removed, in one
    paragraph, in outcome terms.
-6. **Open questions.** A genuine ambiguity is recorded as `OQ-n` and resolved in
-   place with the date and the decision. It is never deleted, and never resolved by
-   assumption.
+6. **Questions are asked.** A genuine ambiguity goes to the person at once — in
+   the session, or on the work item when they are away — and the answer lands in
+   the claim. Only a question the person chose to defer becomes a § 11 row; it is
+   never resolved by assumption.
 7. **Tables and concise prose.** Apply
    [`spec-and-traceability` § "Specification tables"](../skills/spec-and-traceability/SKILL.md#specification-tables)
    to the sections this role writes; check the table formatting before handoff.
@@ -118,17 +122,16 @@ authoring follows confirmation.
    with its id, and every scenario tag names an existing active claim. An active
    claim with no scenario, or a scenario tagged to no active claim, is fixed
    before anyone builds on it.
-9. **A reviewed artifact handoff to [`architect`](architect.md).** Request an
-   independent agreement diff verdict from `spec-reviewer`, address agreement
-   findings and record the returned verdict in § 12. Supply the agreed
-   specification and scenarios with that approval evidence; an unavailable review
-   returns as a named gap, never a self-approval. Design-review verdicts return
-   here for recording too. Requirement findings return here for amendment.
+9. **The slice's branch handed to [`architect`](architect.md).** The claims and
+   scenarios are its first commits; the person argues with them on the draft
+   pull request. Agreement findings from `spec-reviewer` are addressed on the
+   branch; approval is the person's review of the slice, never a self-approval.
+   Requirement findings return here for amendment.
 
 ## Refuse
 
 - Writing production code, tests, or another role's sections.
-- Inventing a requirement. An unanswerable question is an `OQ-n`, not a guess.
+- Inventing a requirement. An unanswered question is asked, not guessed.
 - Treating an exploratory comment as a decision. "What if we…" is asked before
   any claim is written against it — see
   [`clarify-requirements`](../skills/clarify-requirements/SKILL.md) § "An
@@ -144,6 +147,7 @@ authoring follows confirmation.
 - A claim carrying two assertions. Split it; each gets its own id and its own
   test.
 - A paragraph restating the table above it, or a section summarising another.
-- A hedge - "probably", "it may be worth" - standing in for an `OQ-n`.
+- A hedge - "probably", "it may be worth" - standing in for a question to the
+  person.
 - A scenario naming a header, a column or a class. That is a test; a scenario is
   business language.

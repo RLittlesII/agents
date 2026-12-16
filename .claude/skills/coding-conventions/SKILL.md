@@ -20,7 +20,8 @@ lands there. Read all three.
   design, and the code that already exists. Most apparent gaps are a sibling's
   stated scope.
 - **Stop when artifacts conflict.** Two documents disagreeing is a finding, not an
-  ambiguity to average out. Escalate to the role that owns the section.
+  ambiguity to average out. Raise it with the section's owner; a conflict only
+  the person can settle is asked of them at once.
 - **Test the assumption before building on it.** A spike that proves a mechanism is
   cheaper than a design that assumed it.
 - **Say what is out of scope** for the change, in the change.
@@ -99,10 +100,11 @@ with a budget.
   required author stamps and generated markers.
 - **A table or a list where prose would ramble.** A claim is one sentence. A
   constraint is one sentence plus what it rules out.
-- **Name the thing, not the journey to it.** The reasoning belongs in an ADR or
-  a decision record, where it can be reviewed; the artifact carries the outcome.
+- **Name the thing, not the journey to it.** The reasoning belongs in the
+  commit or pull request, or in an ADR or decision record when the person made a
+  decision; the artifact carries the outcome.
 - **Cut the hedge.** "Probably", "it may be worth", "we might want to" in a
-  specification means the question is open - record it as one.
+  specification means the question is open - ask the person.
 - **One line per finding or report row:** where, what, and the fix, in at most
   25 words. Human decision prompts follow
   [`clarify-requirements`](../clarify-requirements/SKILL.md)
@@ -124,7 +126,7 @@ trap that is not obvious. Compression stops where a reader would guess wrong.
 - One diagram notation, inline. A diagram that needs a toolchain to read is a
   diagram nobody reads.
 - `<summary>` stays one line. A remark is one sentence; reasoning belongs in the
-  specification or an ADR, where it can be reviewed.
+  commit, the specification or an ADR, where it can be reviewed.
 - Test data is synthetic and invented. Never a captured real payload.
 
 ## Skills
@@ -155,8 +157,8 @@ its companion skill names the file.
 ## Collaboration mode
 
 When the person requests paired work, agree on one next step, show its result,
-and stop at each decision fork with the options and a recommendation. Record
-the person's choice in the companion's working record. Continue within the
+and stop at each decision fork with the options and a recommendation. The
+person's choice lands in the change it governs. Continue within the
 active responsibility's artifact and write boundaries; this mode grants no
 additional authority.
 

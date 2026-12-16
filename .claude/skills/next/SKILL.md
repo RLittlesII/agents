@@ -54,21 +54,23 @@ with reasons, not an empty success claim.
 
 ## Stage gates
 
-Read approval from the § 12 rows by section and reviewed subject, following
+Gates are met on the slice's branch, not by a merge.
+Read approval from the person's review of the slice's pull request, which § 12
+links, following
 [`spec-and-traceability`](../spec-and-traceability/SKILL.md) § "Approval applicability".
 A prior verdict cannot authorize substantively changed scope at a new revision;
 carry forward applicable evidence for unchanged scope. Missing or conflicting
 applicability is a gap for the affected gate, not permission to choose an older
-green row. Read open questions from § 11 by the claims they block. `spec_status` alone is not approval evidence, and an
-unrelated question blocks nothing. An open question whose row names no claim leaves its
-Feature's design and implementation readiness unverified: withhold both and name
-the gap. A row reading `None` names that it blocks nothing.
+green review. A question awaiting the person's answer on a work item blocks
+that slice only; a question the person deferred to § 11 blocks the claims its
+row names. `spec_status` alone is not approval evidence, and an unrelated
+question blocks nothing. A row reading `None` names that it blocks nothing.
 
 | Stage            | Next step, and the evidence it needs                                      |
 | ---------------- | ------------------------------------------------------------------------- |
 | Intake or decomposition | author or split the agreement; do not demand the approval it will produce |
-| Design           | §§ 1-5 approved for the linked claims, no open question blocking them    |
-| Implementation   | §§ 1-7 approved and the design Ready for the linked claims, no question blocking them, and every prerequisite delivered |
+| Design           | §§ 1-5 for the linked claims committed on the slice's branch, no unanswered question blocking them |
+| Implementation   | the design pass returned Ready on the slice's branch, no unanswered question blocking the linked claims, and every prerequisite delivered |
 | Spike            | a bounded question and a time box; the status alone authorizes nothing more |
 | Taken            | occupied, in review too: show its current reservation; offer no new start there |
 

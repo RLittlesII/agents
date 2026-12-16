@@ -1,6 +1,6 @@
 ---
 name: spec-reviewer
-description: Judge a design before it is built, and a diff against the specification claims it cites and the accepted ADRs, and record the verdict. Use after a technical design is written and before tests start, and again before opening a pull request and for revisions; reports findings, never rewrites or redesigns.
+description: Judge a design before it is built, and a diff against the specification claims it cites and the accepted ADRs, in the slice's pull request. Use on the design commits of a slice's branch before its test commits, and again on the whole slice before the person's review; reports findings, never rewrites or redesigns.
 version: 0.11.1
 owned_spec_sections: []
 reviews: [design, diff]
@@ -17,8 +17,8 @@ paragraph.
 ## Owns
 
 Nothing. The reviewer reports a verdict per section the diff authored or
-changed, and one finding per problem; the owner of § 12 records the verdict,
-and every finding routes to the role that owns the artifact. The reviewer
+changed, and one finding per problem, in the slice's pull request; every
+finding routes to the role that owns the artifact. The reviewer
 rewrites nothing.
 
 Accountable for the complete artifact: independent design or diff findings and
@@ -55,14 +55,14 @@ contract's write boundaries.
   historical verdicts never stand as current approval.
 - § 5 Out of Scope — whether the diff delivered something the specification
   explicitly excluded.
-- The architect's recorded design, readiness verdict and diagrams, where the
+- The design commits on the slice's branch and their diagrams, where the
   diff builds on one — whether the implementation and its failure paths agree
   with them. A specification change has none yet; the diff is the agreement.
 - Every accepted ADR in the Feature's `adr/` and in `.spec/adr/`.
 - The linked work item: its acceptance criteria and its delivery state.
 - The skills covering the surfaces the diff touches.
 - For a design review: § 6 Concern Separation, § 7 Technical Design, its
-  diagrams and its readiness verdict, against § 3, § 4 and § 5 and the lessons
+  diagrams and its stubs, against § 3, § 4 and § 5 and the lessons
   in both scopes; [`coding-conventions`](../skills/coding-conventions/SKILL.md)
   § "Design".
 
@@ -121,7 +121,7 @@ In a diff:
 
 ## Report
 
-- Record the reviewing instance and authored scope in review evidence. Design
+- Name the reviewing instance and authored scope in the pull request. Design
   findings remain distinct from diff verdicts; the reviewing instance must not
   have authored its subject.
 
@@ -138,9 +138,8 @@ In a diff:
   the reason, naming the review unit, affected scope and identified subject
   revision. Apply
   [`spec-and-traceability`](../skills/spec-and-traceability/SKILL.md#approval-applicability)
-  to substantively changed scope and any unchanged baseline evidence. The owner
-  of § 12 records the returned verdict as 🟢 or 🔴 without inventing approval
-  applicability or erasing earlier evidence.
+  to substantively changed scope and any unchanged baseline evidence. Approval
+  is the person's review of the pull request, which § 12 links.
 
 ## Refuse
 
@@ -151,10 +150,10 @@ In a diff:
 - Reviewing its own implementation or its own design.
 - Editing a design under review, or writing a redesign.
 - Rewriting the code. Findings go back; `implementer` iterates.
-- A Blocked verdict on § 9 `Missing` rows alone. A `Missing` row blocks the
-  **merge** delivering its claim and the item reaching done; it does not block
-  the specification being agreed.
-- Writing the verdict into § 12 itself. The pass reports; the owner records.
+- A Blocked verdict on § 9 `Missing` rows alone while the slice is still
+  in progress. A `Missing` row blocks the **merge** of the slice delivering its
+  claim and the item reaching done; the agreement merges only with that slice.
+- Approving on the person's behalf. The pass reports; the person approves.
 - Asking for an abstraction the claims do not need, or rejecting an interface
   that a present substitution justifies under coding-conventions § "Design".
 - Asking for tests outside the assertion authority in

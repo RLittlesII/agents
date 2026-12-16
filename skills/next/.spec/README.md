@@ -75,7 +75,7 @@ Each source is a section of [`SKILL.md`](../SKILL.md).
 | B-011 | Given design work, this Feature offers it only when §§ 1-5 are approved for its linked claims and no open question blocks them. | § Stage gates | Active |
 | B-012 | Given design work whose gate is met and an unfinished implementation prerequisite, this Feature offers the design as the next step. | § Stage gates | Active |
 | B-013 | Given implementation work, this Feature offers it only when §§ 1-7 are approved and the design is Ready for its linked claims, no open question blocks those claims and every prerequisite is delivered. | § Stage gates | Active |
-| B-014 | Given a `spec_status` or an item status that reads as approved or ready while the gating § 12 rows are not approved, this Feature treats the gate as unmet. | § Stage gates; § Derive an evidenced next step | Active |
+| B-014 | **Withdrawn** — superseded by B-047 under ADR-0012: § 12 no longer keeps per-section rows. Given a `spec_status` or an item status that reads as approved or ready while the gating § 12 rows are not approved, this Feature treats the gate as unmet. | § Stage gates; § Derive an evidenced next step | Withdrawn |
 | B-015 | Given an open question whose row names blocked claims, none of which the work links, this Feature does not withhold the work for it. | § Stage gates | Active |
 | B-016 | Given a spike, this Feature offers the investigation only when the spike states a bounded question and a time box. | § Stage gates | Active |
 | B-017 | Given taken work inside or outside the requested scope, including work in review, this Feature shows its current reservation as occupied and offers no new start in its lane while that reservation remains. | § Stage gates; § Use lanes to support the choice | Active |
@@ -108,6 +108,7 @@ Each source is a section of [`SKILL.md`](../SKILL.md).
 | B-044 | Given an open question whose row names no blocked claim (a row reading `None` names that it blocks nothing), this Feature treats its Feature's design and implementation readiness as unverified, offers neither, and names the gap. | § Stage gates | Active |
 | B-045 | Given a Feature whose unfinished closure is empty and whose every active claim is delivered, this Feature reports it finished and leaves it out of ranking. | § Report without taking work; § The ranking model | Active |
 | B-046 | Given startable items in one Feature in separate lanes, this Feature offers at most one start for that Feature, shows the others queued behind it, and offers none while the Feature has taken work. | § Use lanes to support the choice | Active |
+| B-047 | Given a `spec_status` or an item status that reads as approved or ready while the person's review of the gating scope is absent, this Feature treats the gate as unmet. | § Stage gates; [ADR-0012](../../../.spec/adr/0012-one-slice-per-pull-request-and-questions-are-asked.md) | Active |
 
 ## 4. Constraints
 
@@ -319,7 +320,7 @@ Not applicable.
 | B-011    | Design waits for an approved agreement                      | Missing | Missing |
 | B-012    | Design runs ahead of an unfinished prerequisite             | Missing | Missing |
 | B-013    | Implementation waits for approval, design and delivery      | Missing | Missing |
-| B-014    | A status is not approval                                    | Missing | Missing |
+| B-014    | Superseded by B-047                                         | Withdrawn | Withdrawn |
 | B-015    | An unrelated question blocks nothing                        | Missing | Missing |
 | B-016    | A spike needs a bounded question and a time box             | Missing | Missing |
 | B-017    | Taken work occupies its lane                                | Missing | Missing |
@@ -352,6 +353,7 @@ Not applicable.
 | B-044    | A question naming no claim leaves readiness unverified      | Missing | Missing |
 | B-045    | A finished Feature is not ranked                            | Missing | Missing |
 | B-046    | One start per Feature                                       | Missing | Missing |
+| B-047    | A status is not the person's review                         | Missing | Missing |
 
 ### Manual evidence
 

@@ -37,45 +37,52 @@ here rather than maintaining another copy.
 
 ```mermaid
 flowchart LR
-    Ask[Raw ask] -->|/spec| Specification[Specification + scenarios]
-    Specification --> AgreementReview[Independent agreement review + recorded verdict]
-    AgreementReview -->|/groom| Grooming[Grooming]
-    Grooming -->|/design| Architecture[Architecture]
-    Architecture --> DesignReview[Independent design review + recorded verdict]
-    DesignReview --> Stubs[Interface stubs]
-    Stubs -->|/test| Tests[Tests]
+    Ask[Raw ask] -->|/groom| Item[Work item for the slice]
+    Item -->|/spec| Specification[Claims + scenarios]
+    Specification -->|/design| Architecture[Design + stubs]
+    Architecture --> DesignReview[Design pass on the branch]
+    DesignReview -->|/test| Tests[Failing tests]
     Tests -->|/implement| Implementation[Implementation]
-    Implementation -->|/review| Review[Diff review]
-    Review -->|/pr| PR[PR]
+    Implementation -->|/review| Review[Diff pass on the slice]
+    Review -->|/pr| PR[One PR, merged once]
     PR -->|/ship| Release[Release]
 ```
 
 An edge label names the command that runs the step; Claude Code invokes it as
 `/<name>`, Codex as `$<name>`. A step with no label is a continuation of the one
-before it. Steps are ordered artifact handoffs within the requested outcome;
-entry, continuation and pull-request scope follow
+before it. Entry, continuation and pull-request scope follow
 [`deliver-change`](../deliver-change/SKILL.md) § "Deliver the requested outcome".
-The diff pass reviews each proposed change: on
-a specification change it returns a verdict per authored section, the owner of
-§ 12 records it, and [`next`](../next/SKILL.md) § "Stage gates" reads it. Work
-items are cut from claims whose § 12 rows are approved, during grooming.
 
-The owner of § 7 reviews the groomed agreement and records design readiness
-before tests and implementation. Readiness is the author's assessment, not an
-independent approval. The design pass returns its verdict and the owner of § 12
-records it. Once the design is Ready and the applicable design scope is approved
-in § 12, the owner of § 7 scaffolds the declared interfaces as compiling stubs,
-so a test fails on
-behaviour rather than on a compile error; the tests and the implementation start
-from them. The diff pass (§ "Review passes") reviews the local diff before the
-PR is opened; subsequent PR feedback follows the same ownership and revision
-rules. Standalone spikes start at their work item, with the owner of § 7 taking
-the first pass at feasibility; written performance concerns go to the owner of
-§ 8 › `### Performance` for measurement.
+**One slice, one branch, one pull request.**
+A slice is the smallest set of claims that can be specified, designed, tested
+and delivered together. Its specification rows, scenarios, design, stubs, tests
+and code are commits on one branch, in that order, and the slice merges once.
+No step merges ahead of the slice: an agreement or a design with no tests and no
+code behind it is not a deliverable.
 
-A shortcut may skip authoring, never approval. A gate tied to an approval is met
-only when that approval exists: a filled section is content, not consent, and an
-earlier review verdict does not establish human consent to a new decision.
+The order is enforced on the branch. The design pass reviews the design and
+stub commits before any test commit, and the diff pass reviews the whole slice
+before merge. The owner of § 7 scaffolds the declared interfaces as compiling
+stubs, so a test fails on behaviour rather than on a compile error. A pass
+returns its findings in the pull request; nothing is recorded in the
+specification to say a pass ran. Standalone spikes start at their work item and
+report on it; written performance concerns go to the owner of § 8 ›
+`### Performance` for measurement.
+
+**Approval is the person's review of the pull request.** The owner of § 12
+links that review; per-section verdict rows are not kept. A shortcut may skip
+authoring, never approval. A filled section is content, not consent, and an
+earlier review does not establish the person's consent to a new decision.
+
+**A question is asked, not filed.** A question only the person can answer goes
+to them at once: in the session when they are present, on the work item when
+they are not, after which the agent moves to other ready work. The answer lands
+in the specification — a claim, an exclusion, a decision or an ADR — in the
+slice that depends on it. § 11 holds only questions the person chose to defer.
+
+**A change that carries no behaviour is the exception.** It states its reason
+in the pull request; the companion names how that is checked.
+
 Apply [`spec-and-traceability`](../spec-and-traceability/SKILL.md)
 § "Approval applicability" to the current revision and scope; unchanged work
 retains its applicable baseline evidence.
@@ -173,7 +180,7 @@ it causes.
 | ------------ | --------------------------------------------------------------------- |
 | Blocking     | the change cannot merge: a claim unmet, a constraint broken, a test weakened |
 | Major        | fixed before the item is done                                         |
-| Minor        | fixed, or the reason it was not is recorded                           |
+| Minor        | fixed, or the reason it was not is given in the pull request          |
 | Suggestion   | the owner's choice                                                    |
 
 A finding that names no claim, constraint, record or convention is at most a
@@ -191,7 +198,7 @@ another; a pass that could would stop being worth running.
 | Feature       | `F1`, `F5b`       | its epic                          | `0003-F1`             |
 | Claim         | `B-001`, `B-006b` | its Feature                       | `0001-F1 B-001`       |
 | Constraint    | `C-12`            | its Feature                       | `0001-F1 C-12`        |
-| Open question | `OQ-3`            | its Feature                       | `0001-F1 OQ-3`        |
+| Deferred question | `OQ-3`        | its Feature                       | `0001-F1 OQ-3`        |
 | Task          | `0001-11`         | its **epic**, not its Feature     | `0001-11`             |
 | Decision      | `decision 0002`   | its Feature                       | `0001-F2 decision 0002` |
 | ADR           | `ADR-0002`        | repo or Feature, by blast radius  | `ADR-0002` (repo), `0001-F2 ADR-0002` (Feature) |
@@ -243,9 +250,9 @@ and never mirrored.
   is an orphan: every scenario has an owning agreement.
 - A scenario uses the glossary's word for each domain thing. A synonym it coins
   is a finding; the companion names where the glossary lives.
-- Three record folders sit beside the specification: `decisions/` (product and
-  scope calls), `adr/` (durable technical rules) and `lessons/` (incidents and
-  what they changed). A record binding the whole repository lives at the root
+- Up to three record folders sit beside the specification, each created with
+  its first record: `decisions/` (product and scope calls), `adr/` (durable
+  technical rules) and `lessons/` (incidents and what they changed). A record binding the whole repository lives at the root
   `.spec/adr/` or `.spec/lessons/` instead, numbered repo-wide.
 - The root `.spec/` holds no specification; it is excluded from the checker.
 - Blanks for a specification, an ADR, a decision and a lesson live under
@@ -270,10 +277,10 @@ must answer for each of these:
 | ------------ | ----------------------------------------------------------------------- |
 | Layout       | the projects, directories and what sits beside them at the root        |
 | Coding       | the formatter, analyzers, dependency policy and build commands         |
-| Delivery     | the tracker, delivery-state field, Feature coordination-item identity and mirror synchronization operation, ownership record and authorized release/reassignment operation, branches, merge strategy, where a claim citation survives |
+| Delivery     | how a change carrying no behaviour declares its reason and how that is checked, the tracker, delivery-state field, Feature coordination-item identity and mirror synchronization operation, ownership record and authorized release/reassignment operation, branches, merge strategy, where a claim citation survives |
 | Testing      | the test projects, tiers, how scenarios execute and whether any are documentation only, assertion form, naming form and discovery traps, the changed-line coverage threshold and its gate |
-| Questions    | where answers are recorded and which questions are already settled     |
-| Working records | where discovery notes and confirmed needs live before work items exist |
+| Questions    | the channel for asking the person when they are not in the session, and which questions are already settled |
+| Working records | where discovery notes live before the slice's branch exists          |
 | Scratch      | where bounded experiments and generated logs live, their exclusion from delivery and cleanup convention |
 | Release      | version and changelog authority, targets, publishing and recovery procedures, or an explicit statement of what is not established |
 | Specs        | where specifications live when the layout differs from § "Spec layout", the glossary and the epic blank |

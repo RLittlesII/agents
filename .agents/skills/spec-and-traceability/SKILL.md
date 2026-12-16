@@ -13,10 +13,13 @@ lands there. Read all three.
 
 ## Where a specification starts
 
-A Feature begins with its **specification**, authored with no work item in
-existence. The specification is the agreement; items are cut from its claims
-afterwards, once a stakeholder has agreed to it. That ordering is what lets a
-specification be argued with before anyone has spent a day building from it.
+A Feature begins with its **specification**, and the specification is the
+agreement. It is delivered a slice at a time:
+a slice's item is cut as its claims are drafted, and the claims land in that
+slice's pull request with the tests and code that deliver them. The claims are
+the branch's first commits, and the person argues with them on the draft pull
+request before a test is written — that ordering, not a separate merge, is what
+keeps a day of building from starting on an unagreed claim.
 
 A bug, a spike or a chore begins at the item instead, and may produce a
 specification delta afterwards.
@@ -179,8 +182,8 @@ implementation declarations.
   a gate failure.
 - The **traceability matrix is the gate**: every claim appears there exactly once.
   A row whose test is missing blocks the merge that delivers its claim and the
-  item reaching done. It does not block the specification being agreed — those
-  are different questions.
+  item reaching done. Because a claim lands in the slice that delivers it, a
+  merged `Missing` row is an exception its pull request explains.
 - § 9 Status is one of five values:
 
   | Status      | Means                                                          |
@@ -189,7 +192,7 @@ implementation declarations.
   | `Partial`   | a scenario covers it; the mechanism beneath has no unit test   |
   | `Missing`   | no test yet                                                    |
   | `Withdrawn` | the claim was withdrawn; the row stays as history              |
-  | `Waived`    | deliberately unverified, with a § 11 row naming who approved shipping it and when |
+  | `Waived`    | deliberately unverified; the row names who approved shipping it, when, and the pull request |
 
   An undocumented `Waived` is a `Missing`. A withdrawn claim's scenario tag is
   removed in the same edit.
@@ -205,9 +208,9 @@ rather than an edit:
 2. A changed behaviour is a claim with a **new** id; the old one is withdrawn.
    A behaviour that is not a claim cannot be traced, tested or signed off.
 3. Add its § 9 row as `Missing`.
-4. Return `spec_status` to an unapproved review state accepted by the project's
-   specification schema. Add pending § 12 coverage for the changed scope and
-   revision under § "Approval applicability", preserving earlier verdicts.
+4. Ship the amendment in the slice pull request that delivers it, with its
+   tests and code. The person's review of that pull request approves it, and
+   § 12 links that review; there is no separate re-approval cycle.
 5. A reworded claim that items already cite changes their brief: name those
    items in the change.
 
@@ -222,7 +225,8 @@ same edit.
 
 An external rule the project chose to adopt — a vendor's requirement, a
 platform's convention, an upstream skill's pattern — is a **decision record**
-naming what it costs and what was accepted, not a constraint row. Constraints are
+naming what was accepted, landed in the slice that depends on it, not a
+constraint row. Constraints are
 what the problem imposes; decisions are what the project chose. Filing a choice as
 a constraint hides that it could be revisited.
 
@@ -242,10 +246,10 @@ is written in one place — [`sdd-conventions`](../sdd-conventions/SKILL.md)
 
 ### Approval applicability
 
-A verdict identifies its review unit, scope and subject revision: a commit or an
-identified working snapshot sufficient to recover what was reviewed. The owner
-of § 12 records the returned verdict and evidence without supplying an approval
-of its own.
+Approval is the person's review of the slice's pull request at an identified
+revision. A review pass's verdict is returned in that pull request. The owner of
+§ 12 links the approving review — one row per approved revision — without
+supplying an approval of its own.
 
 A substantive agreement or design edit requires review of the changed scope
 against its new revision. Include dependencies whose change affects what the
@@ -255,19 +259,10 @@ Unchanged scope retains its applicable baseline approval. A non-substantive edit
 may carry approval forward when the record explains why the reviewed meaning
 and dependencies remain unchanged.
 
-A bounded verdict adds approval coverage for its identified subject; preserve
-baseline scope and evidence rather than replacing them with a delta-only row.
-Record which current scope the new verdict covers and which earlier evidence
-still applies. The approval table carries current coverage; preserve superseded
-verdicts in a separately labeled history block or linked record, not as current
-approval rows. Earlier verdicts remain historical evidence; explicit revocations
-retain their reason and affected scope. The current required scope must have
-applicable approval before its gate is met. Historical pending or blocked rows
-for superseded subjects do not veto a subsequently approved current subject.
-
-When reconciling sign-off, inspect its history before declaring approval absent
-or applicable. Missing subject evidence, unclear scope or conflicting applicable
-verdicts returns as an approval gap for clarification, not a favorable row chosen
+The pull request and the repository history keep earlier reviews; § 12 keeps
+no history block. The current required scope must have applicable approval
+before its gate is met. Missing subject evidence, unclear scope or conflicting
+reviews returns as an approval gap for clarification, not a favorable row chosen
 by the recorder. Distinguish specification review, human consent and executable
 coverage; none substitutes for another.
 
@@ -288,8 +283,8 @@ repository sits at the repository root, numbered repo-wide.
 
 An accepted ADR is immutable. Only its status changes; a new ADR supersedes it
 entirely. A decision that is later reversed keeps its original reasoning and gains
-an appended reversal — including **what was considered and not chosen**, so a
-later reader cannot rediscover the rejected option as a gap to fill.
+an appended reversal — including the alternative the person considered, when
+they named one, so a later reader cannot rediscover it as a gap to fill.
 
 ## Identifiers are claimed after rebasing
 
