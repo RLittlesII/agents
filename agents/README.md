@@ -35,9 +35,9 @@ and the expertise it needs.
 | Responsibility | Lead | Complete result |
 | --- | --- | --- |
 | Specify | [spec-author](spec-author.md) | Confirmed need, agreement and scenarios |
-| Design | [architect](architect.md) | Technical design and readiness |
+| Design | [architect](architect.md) | Technical design and stubs on the slice's branch |
 | Implement | [implementer](implementer.md) | Integrated change against the design and behavior-change or refactor evidence |
-| Verify | [spec-reviewer](spec-reviewer.md) | Independent design or diff findings and verdict |
+| Verify | [spec-reviewer](spec-reviewer.md) | Independent design or diff findings in the pull request |
 | Release | [release](release.md) | Rollout or recovery and verification |
 | Investigate | [bug-finder](bug-finder.md) | Reproduction, evidence and proven cause |
 
@@ -80,8 +80,8 @@ An assignment names its affected claims or concern, allowed files or artifacts,
 and completion evidence. The specialist returns its contribution or a recorded
 gap to the lead. The lead integrates contributions and obtains any missing
 claim or design decision from its existing owner before dependent work resumes.
-Whoever is blocked records an open question in § 11; the current lead presents
-human decisions through
+Whoever is blocked asks the person at once — in the session, or on the work
+item when they are away; the current lead presents human decisions through
 [`clarify-requirements`](../skills/clarify-requirements/SKILL.md#present-one-decision-at-a-time).
 The parent assignment remains with its lead during bounded obstruction removal;
 proof that the original work can resume completes that subtask. Adjacent work is
@@ -92,9 +92,9 @@ contract is read; it does not require a separate agent invocation. A reviewing
 instance must be different from the instance that authored its subject.
 Leadership and collaboration modes never expand a contract's write boundaries.
 
-Agreement authoring returns an independent diff verdict to the sign-off owner;
-design returns an independent design verdict there too. The applicable recorded
-approval accompanies each dependent handoff; readiness alone is not approval.
+A slice travels as one branch and one pull request. The design pass reviews
+the design commits before any test commit, and the diff pass reviews the whole
+slice; approval is the person's review of the pull request, which § 12 links.
 Review requesters supply the identified snapshot, diff and unavailable history
 under [sdd-conventions § Review passes](../skills/sdd-conventions/SKILL.md#review-passes),
 so a read-only reviewer need not gain shell access to inspect the change.

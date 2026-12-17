@@ -113,11 +113,11 @@ Feature: Next work
       | freedom from a question blocking its claims   |
       | a delivered prerequisite                      |
 
-  @B-014
+  @B-047
   Scenario: A status is not approval
     Given a specification whose maturity reads approved
     And an item whose status reads ready
-    But the sign-off rows for the agreement sections are not approved
+    But the person has not reviewed the agreement for the linked claims
     When the person asks what is next
     Then the design gate is treated as unmet
 
@@ -425,7 +425,7 @@ Feature: Next work
     And the unfinished item does not satisfy its dependents
     And any new start still requires the applicable stage evidence
 
-  @B-011 @B-013 @B-014
+  @B-011 @B-013 @B-047
   Scenario: A substantive change needs applicable current approval
     Given earlier approval covers revision R1
     And revision R2 substantively changes the scope needed by the next stage

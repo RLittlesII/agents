@@ -731,8 +731,8 @@ Feature: Role contract
   Scenario: A bounded new verdict preserves unchanged baseline evidence
     Given R1 approval remains applicable to unchanged scope B
     And an independent review returns a verdict for changed scope A at R2
-    When the sign-off owner records the verdict
-    Then the review unit, scope and identified subject revision accompany it
+    When the sign-off owner links the review
+    Then the review, its scope and the reviewed revision are identified
     And B retains its baseline evidence
     And earlier verdicts remain historical evidence for their reviewed subjects
 

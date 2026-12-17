@@ -9,7 +9,7 @@ argument-hint: "[scope: an epic, a Feature or a milestone] | file <claim or obse
 Groom the queue in the given scope, or the whole queue when none is given.
 Every re-score states its basis; derived fields are recomputed, never typed.
 Propose splits and closures with the signal behind each, and apply them on
-agreement. Report the queue before and after.
+agreement. Report the queue before and after in the session.
 
 Given `file`, cut one item from the named claims, or from an observation for a
 bug, spike or chore, and claim its id. Given `health`, report — changing

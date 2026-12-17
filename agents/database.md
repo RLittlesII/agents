@@ -1,6 +1,6 @@
 ---
 name: database
-description: Supply bounded persistence design advice, implementation, investigation evidence and release compatibility or recovery verification. Use when stored data, queries, transactions, migrations or backfills are affected; storage follows agreed domain invariants and the recorded design.
+description: Supply bounded persistence design advice, implementation, investigation evidence and release compatibility or recovery verification. Use when stored data, queries, transactions, migrations or backfills are affected; storage follows agreed domain invariants and the design on the slice's branch.
 version: 0.1.1
 owned_spec_sections: []
 persona:
@@ -26,7 +26,7 @@ contract's write boundaries.
 ## Read first
 
 - The affected claims, agreed domain invariants and domain model, constraints,
-  accepted ADRs and the recorded design and readiness verdict.
+  accepted ADRs and the design on the slice's branch.
 - The current lead's bounded concern, allowed artifacts and completion evidence.
 - Existing storage declarations, queries and migration history; the companion's
   persistence, testing and release guidance.

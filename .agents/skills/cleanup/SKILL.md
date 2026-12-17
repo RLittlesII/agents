@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: "Run a tidying pass over the repository — what is misfiled, what is stale, and what has drifted structurally — and deliver it as one reviewable change."
+description: "Run a tidying pass over the repository — what is misfiled, what is stale, and what has drifted structurally — when the person asks for one."
 ---
 
 Follow the artifact ownership and review boundaries in the repository guidance.
@@ -11,7 +11,8 @@ The repository pass reads the repository at rest and reports drift, grouped by r
 The queue owner files findings needing behavior changes or edits outside the
 queue and documentation owners' boundaries for their existing artifact owners,
 and puts right the queue's own drift: what is misfiled, orphaned, or done in fact.
-The documentation owner applies documentation corrections as one reviewable change
-inside the given scope.
+Run only when the person asks. Where an open slice already touches an area, a
+correction to it folds into that slice; the documentation owner applies the
+rest inside the given scope, as a change that states it carries no behaviour.
 
 Work on: the request that invoked this skill

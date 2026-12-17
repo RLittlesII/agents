@@ -28,9 +28,10 @@ human chooses a supported path or changes the requirement.
 
 ## Build the decision picture
 
-For each affected area, record what is already decided, what is proposed and
-what remains open. Mark an area not applicable with a reason when appropriate;
-an existing project needs only its affected choices revisited.
+For each affected area, establish what is already decided, what is proposed
+and what remains open, and present it to the person in the session. Only the
+chosen outcome is written down. An existing project needs only its affected
+choices revisited.
 
 | Area | Establish |
 | ---- | --------- |
@@ -78,8 +79,8 @@ assumptions to the human using
 format and writing requirement answers back. Make the requested decision clear
 instead of burying a package rejection in design prose.
 
-Record the choice and rationale in § 7, linking an ADR for a durable technical
-rule. For project setup before a Feature exists, use the companion's project
+Record the choice in one place: an ADR for a durable technical rule, § 7
+otherwise. It lands in the slice that first depends on it. For project setup before a Feature exists, use the companion's project
 design record and repo-wide ADRs; do not invent a Feature to host the decision.
 Follow
 [`spec-and-traceability`](../spec-and-traceability/SKILL.md) for record placement,
@@ -87,10 +88,8 @@ ownership and supersession. Include:
 
 - Scope and selected technologies, with the human's confirmation or the exact
   earlier instruction that authorizes them, and its date.
-- Decision drivers and their sources; alternatives rejected and why, with the
-  evidence supporting each rejection.
-- Assumptions and unknowns, identifying which block dependent work and how each
-  will be resolved. Nonblocking uncertainty has an agreed bound and follow-up.
+- The rejected alternatives the human weighed, and their reasons when given.
+- Any assumption the human accepted as a bound on the choice.
 
 Give the human a concrete decision summary before asking for confirmation. An
 approval covers its stated choices and scope; approval of a goal does not
@@ -100,10 +99,11 @@ delegation to choose technology is authorization within its stated bounds;
 record it and the resulting choices without reopening each one.
 
 The design is not Ready while an affected technology choice lacks authorization
-or a blocking unknown remains. Record the missing decision in § 11, or the
-project design record before a Feature exists, and stop dependent design,
-interface stubs, tests and implementation. Continue evidence
-gathering and work independent of that choice. Existing authorized choices need
+or a blocking unknown remains. Ask the person now — in the session, or on the
+work item when they are absent — and stop that slice's dependent design,
+interface stubs, tests and implementation until they answer. Continue evidence
+gathering and work independent of that choice. § 11 records it only if the
+person defers it. Existing authorized choices need
 no new ceremony.
 
 Before implementation, check the design and dependency declarations against the

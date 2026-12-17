@@ -13,11 +13,12 @@ Read each role's contract before acting as it, and keep the boundaries it declar
 Use these skills: `clarify-requirements` (`.claude/skills/clarify-requirements/SKILL.md`), `spec-and-traceability` (`.claude/skills/spec-and-traceability/SKILL.md`), `deliver-change` (`.claude/skills/deliver-change/SKILL.md`).
 
 The agreement owner explores the ask in discovery mode: who wants it,
-what failure state it removes, settled answers and material unknowns. Once the
-asker confirms the recorded need, the author writes the agreement and scenarios.
-The reviewer returns independent findings and an agreement verdict. The author
-addresses agreement findings and records the returned verdict in sign-off.
-The output is the specification, scenarios and recorded review evidence.
+what failure state it removes, settled answers and material unknowns. A
+question only the person can answer is asked at once, not filed. Once the asker
+confirms the need, the author commits the agreement and scenarios for the slice
+to its branch. The reviewer returns findings in the pull request and the author
+addresses them there. The output is a branch carrying the agreed claims and
+scenarios, handed straight to `/test`.
 Enter through this phase and continue under the delivery rule.
 
 Work on: $ARGUMENTS

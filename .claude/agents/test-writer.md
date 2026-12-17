@@ -38,10 +38,9 @@ contract's write boundaries.
 - § 4 Constraints and § 7 Technical Design, including signal declarations —
   the supporting details, their claim links and applicable recorded approvals.
   Cite these sources and approvals in test evidence when assertions use them.
-- The architect's recorded design, diagrams and readiness verdict, plus the
-  applicable independent approval recorded in § 12 before writing tests against
-  that design. Testability feedback may precede approval; a readiness verdict
-  alone does not authorize dependent tests. Design gaps return to `architect`.
+- The design commits on the slice's branch and the design pass's Ready on
+  them, before writing tests against that design. Testability feedback may
+  precede that pass. Design gaps return to `architect`.
 - The interface stubs the design declared. A missing stub returns to
   `architect`; a test never declares the production type it needs.
 - For refactor characterization, the assigned coverage gap and entry evidence in
@@ -75,8 +74,8 @@ contract's write boundaries.
    shared helper until a second test actually needs it - a helper with one call
    site hides the test it was meant to clarify. Arrange inline where inline is
    readable.
-6. **A testability verdict in § 8.** Strategy, coverage requirements and what the design
-   makes hard to test — reported to `architect`, not worked around with a
+6. **A testability statement in the pull request.** Strategy, coverage
+   requirements and what the design makes hard to test — reported to `architect`, not worked around with a
    weakened assertion. Check each seam: the network, the clock and any provider
    are injectable; no member is made public only for a test; a constructor has
    no side effect; no hidden static or ambient state; one boundary crossed per
