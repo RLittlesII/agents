@@ -3,7 +3,7 @@ name: auditor
 description: "Audit the whole repository at rest against its own stated standards — specification completeness, traceability, record hygiene and convention drift. Use on a cadence or before a release, never on a single diff; read-only."
 model: opus
 effort: high
-tools: [Read, Grep, Glob]
+tools: [Read, Grep, Glob, mcp__specht__check, mcp__specht__explain, mcp__specht__manifest, mcp__specht__rules]
 skills: [sdd-conventions, spec-and-traceability]
 ---
 

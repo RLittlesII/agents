@@ -92,6 +92,11 @@ your repository's companion skill, `<project>-conventions`, covering the areas
 listed in [`sdd-conventions` § Your companion](skills/sdd-conventions/SKILL.md#your-companion).
 The role files name no path or command of yours; the companion does.
 
+The Claude reviewing roles (auditor, spec-reviewer, adversary) are granted the
+Specht MCP's read tools as `mcp__specht__*`. Claude Code names an MCP tool after
+the key the server is registered under, so register the Specht MCP server under
+the key `specht` in your `.mcp.json` for those grants to apply.
+
 ## Layout
 
 | Kind       | Paths                                                                  | Rule                                        |

@@ -1,0 +1,36 @@
+id: "0063"
+type: chore
+title: Give read-only Claude roles the Specht MCP tools
+status: in-progress
+cost: 1
+risk: 1
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  Read-only Claude roles (auditor, spec-reviewer, adversary) list only Read, Grep
+  and Glob, so they cannot run the specification checker or read the manifest
+  through Specht. Consumers that register the Specht MCP server (`specht-mcp`)
+  expose read-only tools for this; add them to those roles' Claude tool lists and
+  let the method name the server as a way to reach the checker.
+acceptance_criteria:
+  - Claude overlay grants auditor, spec-reviewer and adversary mcp__specht__check, mcp__specht__explain, mcp__specht__manifest and mcp__specht__rules; no Bash, Edit or Write added (the MCP tools run the pinned specht as a separate process, per the overlay comment).
+  - sdd-conventions names the Specht MCP server as a way to reach the checker, the companion naming which one a repository uses.
+  - Host outputs regenerated; projection check, strict specifications and projector tests pass.
+decisions:
+  - "2026-12-20, ownership claim: Claude Code session in Dandy worktree mystifying-pare-b75bb1; checkout /Users/rlittlesii/source/rlittlesii/agents-specht-mcp; branch docs/specht-mcp-read-only-roles from origin/main ac6dfe1; Claude Code session 3408a911-fc3e-4224-b529-a859d6968d12. User asked for this change after Dandy PR RLittlesII/dandy#9 routed Specht through its MCP server."
+  - "2026-12-20, scope: mcp__specht__mint excluded from read-only roles; they mint nothing. Codex has no per-agent tool key, so only the Claude overlay changes."
+  - "2026-12-20, id allocation: 0063 checked free against origin/main ac6dfe1 (.sequence 0062), local branches and worktrees, and open PRs #17 (rlittlesii/next-parallel-lanes-c9ee4e, no 0063+ item) and #19 (this one). Check recorded after allocation, not before branching; the branch preceded the item."
+  - "2026-12-20, verification at 47c81d4: project.fsx --check up to date, 80 outputs; dotnet specht --strict 0 errors, 0 warnings; project.tests.fsx 90 tests, 0 failed; git diff --check clean. Coverage gate not run: no executable production line changed."
+  - "2026-12-20, independent diff review (spec-reviewer) of 47c81d4: Changes requested, two major and six minor findings plus two suggestions. All addressed in the follow-up commit; adversary surface pass recommended for the tool grants."
+  - "2026-12-20, behaviour: no claim or .feature change. The grants and the skill bullet change no specified behaviour (ADR-0012: stated in the pull request and commit body)."
+  - "2026-12-20, adversary surface pass of e8096aa: Changes requested. F1 (checker result from the wrong root counted as evidence) fixed in sdd-conventions; F2 (a future per-call root would let a reviewer run checkout-chosen code) and F3 (read-only by name only) recorded in the Claude overlay comment. F2's Specht side (bound the planned per-call root to the launch root) routed to the Specht owner. Existing risks P1-P5 (unhashed tool pin, package/command mismatch, child telemetry, relayed text, consumer mint allow-list) are not made worse here and route to their owners."
+out_of_scope:
+  - Specht itself, its MCP server and its schemas.
+  - Tool lists of roles that already have every tool, and of tester and bug-finder, which reach the CLI through Bash.

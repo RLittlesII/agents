@@ -4,6 +4,12 @@
 # Accepted `effort` values: low, medium, high, xhigh, max.
 # `tools` is set only where the contract is read-only; a role without it has
 # every tool. A reviewing or reporting role gets no Bash: Bash writes.
+# Reviewing roles also get the Specht MCP's read tools; a consumer without the
+# server, or with it under a key other than `specht`, simply lacks them. Those
+# tools run the consumer's pinned `specht` as a separate process, and the grant
+# assumes the server under `specht` is Specht's. Reviewed for the tool arguments
+# of specht 0.8.1-preview (root fixed at launch); a new tool argument, such as a
+# per-call root, needs another surface pass before this grant stands.
 # `commands_output` is where a command lands; see ADR-0005.
 output: .claude/agents/{name}.md
 skills_output: .claude/skills
@@ -29,7 +35,7 @@ roles:
   spec-reviewer:
     model: opus
     effort: high
-    tools: [Read, Grep, Glob]
+    tools: [Read, Grep, Glob, mcp__specht__check, mcp__specht__explain, mcp__specht__manifest, mcp__specht__rules]
     skills: [sdd-conventions, coding-conventions, spec-and-traceability]
   # Benchmarks for a written performance, cost or structural concern.
   benchmarker:
@@ -57,13 +63,13 @@ roles:
   adversary:
     model: opus
     effort: high
-    tools: [Read, Grep, Glob]
+    tools: [Read, Grep, Glob, mcp__specht__check, mcp__specht__explain, mcp__specht__manifest, mcp__specht__rules]
     skills: [sdd-conventions, coding-conventions]
   # Whole-tree consistency across many records; read-only.
   auditor:
     model: opus
     effort: high
-    tools: [Read, Grep, Glob]
+    tools: [Read, Grep, Glob, mcp__specht__check, mcp__specht__explain, mcp__specht__manifest, mcp__specht__rules]
     skills: [sdd-conventions, spec-and-traceability]
   # Invariants are where business rules go wrong silently.
   domain:
