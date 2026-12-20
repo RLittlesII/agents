@@ -266,8 +266,9 @@ and never mirrored.
   cited as the checker reports it.
 - A repository may also serve the checker through the Specht MCP server; Specht
   documents its tools. Its check covers only the root the server was started
-  with, so review evidence from it names that root, and a review of another
-  checkout runs the CLI there. The companion names which one the repository uses
+  with, and its output does not name that root. A pass whose server root is not
+  the snapshot under review cites no result from it and asks the requester for
+  the checker's output on that snapshot. The companion names which one the repository uses
   and the fallback when the server is absent.
 
 ## Your companion
