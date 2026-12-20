@@ -4,8 +4,8 @@
 # Accepted `effort` values: low, medium, high, xhigh, max.
 # `tools` is set only where the contract is read-only; a role without it has
 # every tool. A reviewing or reporting role gets no Bash: Bash writes.
-# Read-only roles also get the Specht MCP's read tools; a consumer without the
-# server simply lacks them.
+# Reviewing roles also get the Specht MCP's read tools; a consumer without the
+# server, or with it under a key other than `specht`, simply lacks them.
 # `commands_output` is where a command lands; see ADR-0005.
 output: .claude/agents/{name}.md
 skills_output: .claude/skills

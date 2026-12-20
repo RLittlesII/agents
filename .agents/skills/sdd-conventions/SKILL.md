@@ -264,10 +264,11 @@ and never mirrored.
 - `dotnet specht` checks every specification offline and exits non-zero on a
   violation; `--strict` fails on warnings too. A rule id such as `SPEC031` is
   cited as the checker reports it.
-- A repository may also serve the checker through the Specht MCP server
-  (`specht-mcp`): its read-only tools return the check, a rule's explanation, the
-  manifest and the rules, and mint ids. The companion names which one the
-  repository uses and the fallback when the server is absent.
+- A repository may also serve the checker through the Specht MCP server; Specht
+  documents its tools. Its check covers only the root the server was started
+  with, so review evidence from it names that root, and a review of another
+  checkout runs the CLI there. The companion names which one the repository uses
+  and the fallback when the server is absent.
 
 ## Your companion
 
@@ -287,7 +288,7 @@ must answer for each of these:
 | Working records | where discovery notes live before the slice's branch exists          |
 | Scratch      | where bounded experiments and generated logs live, their exclusion from delivery and cleanup convention |
 | Release      | version and changelog authority, targets, publishing and recovery procedures, or an explicit statement of what is not established |
-| Specs        | where specifications live when the layout differs from § "Spec layout", the glossary and the epic blank |
+| Specs        | where specifications live when the layout differs from § "Spec layout", the glossary and the epic blank, how the checker is reached (CLI or MCP server) and the fallback |
 | Next work    | tracker access, the identity contract, planning metadata, ranking inputs, shared-edit evidence, reservations and where standalone work appears |
 | Benchmarking | the harness, where benchmarks live and the measurement traps           |
 
