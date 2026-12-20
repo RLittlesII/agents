@@ -264,6 +264,10 @@ and never mirrored.
 - `dotnet specht` checks every specification offline and exits non-zero on a
   violation; `--strict` fails on warnings too. A rule id such as `SPEC031` is
   cited as the checker reports it.
+- A repository may also serve the checker through the Specht MCP server
+  (`specht-mcp`): its read-only tools return the check, a rule's explanation, the
+  manifest and the rules, and mint ids. The companion names which one the
+  repository uses and the fallback when the server is absent.
 
 ## Your companion
 

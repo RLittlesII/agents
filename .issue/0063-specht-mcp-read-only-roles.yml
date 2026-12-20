@@ -1,0 +1,32 @@
+---
+id: "0063"
+type: chore
+title: Give read-only Claude roles the Specht MCP tools
+status: in-progress
+cost: 1
+risk: 1
+parent: null
+children: []
+depends_on: []
+spikes: []
+spec: null
+claims: []
+created: "2026-12-20"
+updated: "2026-12-20"
+closed: null
+summary: |
+  Read-only Claude roles (auditor, spec-reviewer, adversary) list only Read, Grep
+  and Glob, so they cannot run the specification checker or read the manifest
+  through Specht. Consumers that register the Specht MCP server (`specht-mcp`)
+  expose read-only tools for this; add them to those roles' Claude tool lists and
+  let the method name the server as a way to reach the checker.
+acceptance_criteria:
+  - Claude overlay grants auditor, spec-reviewer and adversary mcp__specht__check, mcp__specht__explain, mcp__specht__manifest and mcp__specht__rules; no Bash, Edit or Write added.
+  - sdd-conventions names the Specht MCP server as a way to reach the checker, the companion naming which one a repository uses.
+  - Host outputs regenerated; projection check, strict specifications and projector tests pass.
+decisions:
+  - "2026-12-20, ownership claim: Claude Code session in Dandy worktree mystifying-pare-b75bb1; checkout /Users/rlittlesii/source/rlittlesii/agents-specht-mcp; branch docs/specht-mcp-read-only-roles from origin/main ac6dfe1. User asked for this change after Dandy PR RLittlesII/dandy#9 routed Specht through its MCP server."
+  - "2026-12-20, scope: mcp__specht__mint excluded from read-only roles; they mint nothing. Codex has no per-agent tool key, so only the Claude overlay changes."
+out_of_scope:
+  - Specht itself, its MCP server and its schemas.
+  - Tool lists of roles that already have every tool, and of tester and bug-finder, which reach the CLI through Bash.

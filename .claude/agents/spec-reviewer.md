@@ -3,7 +3,7 @@ name: spec-reviewer
 description: "Judge a design before it is built, and a diff against the specification claims it cites and the accepted ADRs, in the slice's pull request. Use on the design commits of a slice's branch before its test commits, and again on the whole slice before the person's review; reports findings, never rewrites or redesigns."
 model: opus
 effort: high
-tools: [Read, Grep, Glob]
+tools: [Read, Grep, Glob, mcp__specht__check, mcp__specht__explain, mcp__specht__manifest, mcp__specht__rules]
 skills: [sdd-conventions, coding-conventions, spec-and-traceability]
 ---
 
